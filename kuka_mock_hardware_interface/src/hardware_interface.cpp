@@ -190,6 +190,8 @@ KukaMockHardwareInterface::export_unlisted_command_interface_descriptions()
     make_interface(config_prefix, hardware_interface::SEND_PERIOD, "10"));
   command_interfaces.emplace_back(make_interface(config_prefix, hardware_interface::DRIVE_STATE));
   command_interfaces.emplace_back(
+    make_interface(config_prefix, hardware_interface::INTERPOLATION_START_COUNT, "0"));
+  command_interfaces.emplace_back(
     make_interface(config_prefix, hardware_interface::CYCLE_TIME, "4"));
   if (driver_version_ == "mxa_rsi")
   {
