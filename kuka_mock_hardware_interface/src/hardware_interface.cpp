@@ -189,6 +189,9 @@ KukaMockHardwareInterface::on_export_command_interfaces()
       config_prefix, hardware_interface::INTERPOLATION_COUNT, &interpolation_count_));
   command_interfaces.emplace_back(
     std::make_shared<hardware_interface::CommandInterface>(
+      config_prefix, hardware_interface::INTERPOLATION_START_COUNT, &interpolation_start_count_));
+  command_interfaces.emplace_back(
+    std::make_shared<hardware_interface::CommandInterface>(
       config_prefix, hardware_interface::RECEIVE_MULTIPLIER, &receive_multiplier_));
   command_interfaces.emplace_back(
     std::make_shared<hardware_interface::CommandInterface>(
