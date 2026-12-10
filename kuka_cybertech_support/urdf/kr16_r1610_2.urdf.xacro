@@ -4,7 +4,7 @@
   <xacro:include filename="$(find kuka_cybertech_support)/urdf/kr16_r1610_2_macro.xacro"/>
   <xacro:include filename="$(find kuka_cybertech_support)/urdf/kr_cybertech_ros2_control_macro.xacro"/>
   <!-- Read additional arguments  -->
-  <xacro:arg name="driver_version" default="eki_rsi"/>
+  <xacro:arg name="driver_version" default="rsi_only"/>
   <xacro:arg name="mode" default="hardware"/>
   <xacro:arg name="gpio_config" default=""/>
   <xacro:arg name="roundtrip_time" default="0"/>
