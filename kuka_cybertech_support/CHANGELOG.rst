@@ -2,10 +2,6 @@
 Changelog for package kuka_cybertech_support
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
-* Default to plain RSI in all Cybertech descriptions. EKI + RSI remains available by explicit selection.
-
 2.0.2 (2026-07-20)
 ------------------
 
