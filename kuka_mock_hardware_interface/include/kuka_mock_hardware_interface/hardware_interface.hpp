@@ -86,12 +86,7 @@ protected:
   // KUKA-specific parameters
   std::chrono::nanoseconds cycle_time_nano_;
   int roundtrip_time_micro_;
-<<<<<<< HEAD
-=======
-  std::string interface_prefix_;
   std::string driver_version_;
-  bool is_async_hardware_ = false;
->>>>>>> 5ff5507 (Add missing interfaces to mock hardware interface (#75))
   bool init_clock_ = true;
   std::chrono::steady_clock::time_point next_iteration_time_;
 };
