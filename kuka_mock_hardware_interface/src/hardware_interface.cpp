@@ -58,6 +58,22 @@ CallbackReturn KukaMockHardwareInterface::on_init(const hardware_interface::Hard
     RCUTILS_LOG_INFO_NAMED("mock_generic_system", "Roundtrip time will not be monitored");
   }
 
+<<<<<<< HEAD
+=======
+  interface_prefix_ = info.name + "/";
+  it = info.hardware_parameters.find("interface_prefix");
+  if (it != info.hardware_parameters.end())
+  {
+    interface_prefix_ = it->second;
+  }
+
+  it = info.hardware_parameters.find("driver_version");
+  if (it != info.hardware_parameters.end())
+  {
+    driver_version_ = it->second;
+  }
+
+>>>>>>> 5ff5507 (Add missing interfaces to mock hardware interface (#75))
   return CallbackReturn::SUCCESS;
 }
 
@@ -123,7 +139,27 @@ std::vector<hardware_interface::StateInterface> KukaMockHardwareInterface::expor
   state_interfaces.emplace_back(
     hardware_interface::STATE_PREFIX, hardware_interface::OPERATION_MODE, &operation_mode_);
   state_interfaces.emplace_back(
+<<<<<<< HEAD
     hardware_interface::STATE_PREFIX, hardware_interface::ROBOT_STOPPED, &robot_stopped_);
+=======
+    std::make_shared<hardware_interface::StateInterface>(
+      state_prefix, hardware_interface::ROBOT_STOPPED, &robot_stopped_));
+  state_interfaces.emplace_back(
+    std::make_shared<hardware_interface::StateInterface>(
+      state_prefix, hardware_interface::BRAKE_TEST_DUE, &brake_test_due_));
+  state_interfaces.emplace_back(
+    std::make_shared<hardware_interface::StateInterface>(
+      state_prefix, hardware_interface::BRAKE_TEST_WARNING, &brake_test_warning_));
+  if (driver_version_ == "mxa_rsi")
+  {
+    state_interfaces.emplace_back(
+      std::make_shared<hardware_interface::StateInterface>(
+        state_prefix, hardware_interface::BRAKE_TEST_STATE, &brake_test_state_));
+    state_interfaces.emplace_back(
+      std::make_shared<hardware_interface::StateInterface>(
+        state_prefix, hardware_interface::BRAKE_TEST_ERROR_CODE, &brake_test_error_code_));
+  }
+>>>>>>> 5ff5507 (Add missing interfaces to mock hardware interface (#75))
 
   return state_interfaces;
 }
@@ -143,7 +179,22 @@ KukaMockHardwareInterface::export_command_interfaces()
   command_interfaces.emplace_back(
     hardware_interface::CONFIG_PREFIX, hardware_interface::DRIVE_STATE, &drive_state_);
   command_interfaces.emplace_back(
+<<<<<<< HEAD
     hardware_interface::CONFIG_PREFIX, hardware_interface::CYCLE_TIME, &cycle_time_ms_);
+=======
+    std::make_shared<hardware_interface::CommandInterface>(
+      config_prefix, hardware_interface::DRIVE_STATE, &drive_state_));
+  command_interfaces.emplace_back(
+    std::make_shared<hardware_interface::CommandInterface>(
+      config_prefix, hardware_interface::CYCLE_TIME, &cycle_time_ms_));
+  if (driver_version_ == "mxa_rsi")
+  {
+    command_interfaces.emplace_back(
+      std::make_shared<hardware_interface::CommandInterface>(
+        interface_prefix_ + hardware_interface::COMMAND_PREFIX,
+        hardware_interface::BRAKE_TEST_REQUEST, &brake_test_request_));
+  }
+>>>>>>> 5ff5507 (Add missing interfaces to mock hardware interface (#75))
 
   return command_interfaces;
 }
