@@ -58,6 +58,12 @@ CallbackReturn KukaMockHardwareInterface::on_init(const hardware_interface::Hard
     RCUTILS_LOG_INFO_NAMED("mock_generic_system", "Roundtrip time will not be monitored");
   }
 
+  it = info_.hardware_parameters.find("driver_version");
+  if (it != info_.hardware_parameters.end())
+  {
+    driver_version_ = it->second;
+  }
+
   return CallbackReturn::SUCCESS;
 }
 
@@ -124,6 +130,18 @@ std::vector<hardware_interface::StateInterface> KukaMockHardwareInterface::expor
     hardware_interface::STATE_PREFIX, hardware_interface::OPERATION_MODE, &operation_mode_);
   state_interfaces.emplace_back(
     hardware_interface::STATE_PREFIX, hardware_interface::ROBOT_STOPPED, &robot_stopped_);
+  state_interfaces.emplace_back(
+    hardware_interface::STATE_PREFIX, hardware_interface::BRAKE_TEST_DUE, &brake_test_due_);
+  state_interfaces.emplace_back(
+    hardware_interface::STATE_PREFIX, hardware_interface::BRAKE_TEST_WARNING, &brake_test_warning_);
+  if (driver_version_ == "mxa_rsi")
+  {
+    state_interfaces.emplace_back(
+      hardware_interface::STATE_PREFIX, hardware_interface::BRAKE_TEST_STATE, &brake_test_state_);
+    state_interfaces.emplace_back(
+      hardware_interface::STATE_PREFIX, hardware_interface::BRAKE_TEST_ERROR_CODE,
+      &brake_test_error_code_);
+  }
 
   return state_interfaces;
 }
@@ -144,6 +162,12 @@ KukaMockHardwareInterface::export_command_interfaces()
     hardware_interface::CONFIG_PREFIX, hardware_interface::DRIVE_STATE, &drive_state_);
   command_interfaces.emplace_back(
     hardware_interface::CONFIG_PREFIX, hardware_interface::CYCLE_TIME, &cycle_time_ms_);
+  if (driver_version_ == "mxa_rsi")
+  {
+    command_interfaces.emplace_back(
+      hardware_interface::COMMAND_PREFIX, hardware_interface::BRAKE_TEST_REQUEST,
+      &brake_test_request_);
+  }
 
   return command_interfaces;
 }

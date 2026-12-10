@@ -31,6 +31,7 @@ static constexpr char HW_IF_EXTERNAL_TORQUE[] = "external_torque";
 /* Interface prefixes */
 // Constant defining prefix for I/O interfaces
 static constexpr char IO_PREFIX[] = "gpio";
+static constexpr char COMMAND_PREFIX[] = "command";
 // Constant defining prefix for interfaces of "configuration controllers"
 static constexpr char CONFIG_PREFIX[] = "runtime_config";
 // Constant defining prefix for fri state
@@ -52,6 +53,13 @@ static constexpr char EMERGENCY_STOP[] = "emergency_stop";
 static constexpr char GUARD_STOP[] = "guard_stop";
 static constexpr char IN_MOTION[] = "in_motion";
 static constexpr char MOTION_POSSIBLE[] = "motion_possible";
+static constexpr char BRAKE_TEST_DUE[] = "brake_test_due";
+static constexpr char BRAKE_TEST_WARNING[] = "brake_test_warning";
+
+/* mxA RSI brake-test controller interfaces */
+static constexpr char BRAKE_TEST_REQUEST[] = "brake_test_request";
+static constexpr char BRAKE_TEST_STATE[] = "brake_test_state";
+static constexpr char BRAKE_TEST_ERROR_CODE[] = "brake_test_error_code";
 
 /* FRI state interfaces */
 static constexpr char SESSION_STATE[] = "session_state";

@@ -74,11 +74,19 @@ protected:
   double motion_possible_ = 0.0;
   double operation_mode_ = 0.0;
   double robot_stopped_ = 1.0;
+  double brake_test_due_ = 0.0;
+  double brake_test_warning_ = 0.0;
   RobotState robot_state_;
+
+  // mxA RSI brake-test controller interfaces
+  double brake_test_request_ = 0.0;
+  double brake_test_state_ = 0.0;
+  double brake_test_error_code_ = 0.0;
 
   // KUKA-specific parameters
   std::chrono::nanoseconds cycle_time_nano_;
   int roundtrip_time_micro_;
+  std::string driver_version_;
   bool init_clock_ = true;
   std::chrono::steady_clock::time_point next_iteration_time_;
 };
