@@ -13,7 +13,10 @@
 # limitations under the License.
 
 # !/usr/bin/env python3
-"""Check that every published inertia tensor is physically realisable.
+
+
+"""
+Check that every published inertia tensor is physically realisable.
 
 For each robot the README "What is verified?" table marks as having verified
 inertial values, this reads the robot's macro and checks every <inertial>:
@@ -58,7 +61,8 @@ def verified_robots(readme):
     except StopIteration:
         sys.exit(f'{readme}: no "What is verified?" section found')
     header, col, robots = None, None, []
-    for line in lines[start + 1 :]:
+    table_start = start + 1
+    for line in lines[table_start:]:
         if line.startswith("## "):
             break
         if not line.strip().startswith("|"):
