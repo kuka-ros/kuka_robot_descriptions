@@ -15,6 +15,7 @@
 #ifndef KUKA_MOCK_HARDWARE_INTERFACE__HARDWARE_INTERFACE_HPP_
 #define KUKA_MOCK_HARDWARE_INTERFACE__HARDWARE_INTERFACE_HPP_
 
+#include <chrono>
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -36,61 +37,19 @@ public:
   CallbackReturn on_activate(const rclcpp_lifecycle::State & previous_state) override;
   CallbackReturn on_deactivate(const rclcpp_lifecycle::State & previous_state) override;
 
-  std::vector<hardware_interface::StateInterface::ConstSharedPtr> on_export_state_interfaces()
-    override;
+  std::vector<hardware_interface::InterfaceDescription>
+  export_unlisted_state_interface_descriptions() override;
 
-  std::vector<hardware_interface::CommandInterface::SharedPtr> on_export_command_interfaces()
-    override;
+  std::vector<hardware_interface::InterfaceDescription>
+  export_unlisted_command_interface_descriptions() override;
 
   return_type read(const rclcpp::Time & time, const rclcpp::Duration & period) override;
 
   return_type write(const rclcpp::Time & time, const rclcpp::Duration & period) override;
 
 protected:
-  // Sunrise robot state structure
-  struct RobotState
-  {
-    double tracking_performance_ = 1;
-    // Enum values represented with doubles (as all interfaces must be pointers to doubles)
-    double session_state_ = 0;
-    double connection_quality_ = 0;
-    double command_mode_ = 0;
-    double safety_state_ = 0;
-    double control_mode_ = 0;
-    double operation_mode_ = 0;
-    double drive_state_ = 0;
-    double overlay_type_ = 0;
-  };
-
-  // Command interfaces
-  double control_mode_ = 0;  // default to undefined
-  double interpolation_count_ = 0;
   uint32_t last_interpolation_count_command_ = 0;
   bool interpolation_count_initialized_ = false;
-  double receive_multiplier_ = 1;
-  double send_period_ms_ = 10;
-  double cycle_time_ms_ = 4;
-
-  // State interfaces
-  double drive_state_ = 0.0;
-  double server_state_ = 0.0;
-  double control_mode_state_ = 0.0;
-  double cycle_time_state_ = 0.0;
-  double drives_powered_ = 0.0;
-  double emergency_stop_ = 0.0;
-  double guard_stop_ = 0.0;
-  double in_motion_ = 0.0;
-  double motion_possible_ = 0.0;
-  double operation_mode_ = 0.0;
-  double robot_stopped_ = 1.0;
-  double brake_test_due_ = 0.0;
-  double brake_test_warning_ = 0.0;
-  RobotState robot_state_;
-
-  // mxA RSI brake-test controller interfaces
-  double brake_test_request_ = 0.0;
-  double brake_test_state_ = 0.0;
-  double brake_test_error_code_ = 0.0;
 
   // KUKA-specific parameters
   std::chrono::nanoseconds cycle_time_nano_;

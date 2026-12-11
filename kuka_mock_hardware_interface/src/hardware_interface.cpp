@@ -16,12 +16,24 @@
 #include "kuka_mock_hardware_interface/hardware_interface_types.hpp"
 
 #include <limits>
-#include <memory>
+#include <thread>
 
 #include "rcutils/logging_macros.h"
 
 namespace kuka_mock_hardware_interface
 {
+namespace
+{
+hardware_interface::InterfaceDescription make_interface(
+  const std::string & prefix, const char * name, const char * initial_value = "0")
+{
+  hardware_interface::InterfaceInfo info{};
+  info.name = name;
+  info.initial_value = initial_value;
+  return {prefix, info};
+}
+}  // namespace
+
 CallbackReturn KukaMockHardwareInterface::on_init(
   const hardware_interface::HardwareComponentInterfaceParams & params)
 {
@@ -95,7 +107,9 @@ CallbackReturn KukaMockHardwareInterface::on_activate(const rclcpp_lifecycle::St
   {
     return ret;
   }
-  server_state_ = static_cast<double>(HardwareEvent::CONTROL_STARTED);
+  set_state(
+    interface_prefix_ + hardware_interface::STATE_PREFIX + "/" + hardware_interface::SERVER_STATE,
+    static_cast<double>(HardwareEvent::CONTROL_STARTED));
   return CallbackReturn::SUCCESS;
 }
 
@@ -106,126 +120,82 @@ CallbackReturn KukaMockHardwareInterface::on_deactivate(const rclcpp_lifecycle::
   {
     return ret;
   }
-  server_state_ = static_cast<double>(HardwareEvent::CONTROL_STOPPED);
+  set_state(
+    interface_prefix_ + hardware_interface::STATE_PREFIX + "/" + hardware_interface::SERVER_STATE,
+    static_cast<double>(HardwareEvent::CONTROL_STOPPED));
   return CallbackReturn::SUCCESS;
 }
 
-std::vector<hardware_interface::StateInterface::ConstSharedPtr>
-KukaMockHardwareInterface::on_export_state_interfaces()
+std::vector<hardware_interface::InterfaceDescription>
+KukaMockHardwareInterface::export_unlisted_state_interface_descriptions()
 {
-  auto state_interfaces = mock_components::GenericSystem::on_export_state_interfaces();
+  auto state_interfaces =
+    mock_components::GenericSystem::export_unlisted_state_interface_descriptions();
 
   const auto fri_state_prefix = interface_prefix_ + hardware_interface::FRI_STATE_PREFIX;
   const auto state_prefix = interface_prefix_ + hardware_interface::STATE_PREFIX;
 
   state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      fri_state_prefix, hardware_interface::SESSION_STATE, &robot_state_.session_state_));
+    make_interface(fri_state_prefix, hardware_interface::SESSION_STATE));
   state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      fri_state_prefix, hardware_interface::CONNECTION_QUALITY, &robot_state_.connection_quality_));
+    make_interface(fri_state_prefix, hardware_interface::CONNECTION_QUALITY));
+  state_interfaces.emplace_back(make_interface(fri_state_prefix, hardware_interface::SAFETY_STATE));
+  state_interfaces.emplace_back(make_interface(fri_state_prefix, hardware_interface::COMMAND_MODE));
+  state_interfaces.emplace_back(make_interface(fri_state_prefix, hardware_interface::CONTROL_MODE));
   state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      fri_state_prefix, hardware_interface::SAFETY_STATE, &robot_state_.safety_state_));
+    make_interface(fri_state_prefix, hardware_interface::OPERATION_MODE));
+  state_interfaces.emplace_back(make_interface(fri_state_prefix, hardware_interface::DRIVE_STATE));
+  state_interfaces.emplace_back(make_interface(fri_state_prefix, hardware_interface::OVERLAY_TYPE));
   state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      fri_state_prefix, hardware_interface::COMMAND_MODE, &robot_state_.command_mode_));
+    make_interface(fri_state_prefix, hardware_interface::TRACKING_PERFORMANCE, "1"));
+  state_interfaces.emplace_back(make_interface(state_prefix, hardware_interface::SERVER_STATE));
+  state_interfaces.emplace_back(make_interface(state_prefix, hardware_interface::CONTROL_MODE));
+  state_interfaces.emplace_back(make_interface(state_prefix, hardware_interface::CYCLE_TIME));
+  state_interfaces.emplace_back(make_interface(state_prefix, hardware_interface::DRIVES_POWERED));
+  state_interfaces.emplace_back(make_interface(state_prefix, hardware_interface::EMERGENCY_STOP));
+  state_interfaces.emplace_back(make_interface(state_prefix, hardware_interface::GUARD_STOP));
+  state_interfaces.emplace_back(make_interface(state_prefix, hardware_interface::IN_MOTION));
+  state_interfaces.emplace_back(make_interface(state_prefix, hardware_interface::MOTION_POSSIBLE));
+  state_interfaces.emplace_back(make_interface(state_prefix, hardware_interface::OPERATION_MODE));
   state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      fri_state_prefix, hardware_interface::CONTROL_MODE, &robot_state_.control_mode_));
+    make_interface(state_prefix, hardware_interface::ROBOT_STOPPED, "1"));
+  state_interfaces.emplace_back(make_interface(state_prefix, hardware_interface::BRAKE_TEST_DUE));
   state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      fri_state_prefix, hardware_interface::OPERATION_MODE, &robot_state_.operation_mode_));
-  state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      fri_state_prefix, hardware_interface::DRIVE_STATE, &robot_state_.drive_state_));
-  state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      fri_state_prefix, hardware_interface::OVERLAY_TYPE, &robot_state_.overlay_type_));
-  state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      fri_state_prefix, hardware_interface::TRACKING_PERFORMANCE,
-      &robot_state_.tracking_performance_));
-  state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      state_prefix, hardware_interface::SERVER_STATE, &server_state_));
-  state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      state_prefix, hardware_interface::CONTROL_MODE, &control_mode_state_));
-  state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      state_prefix, hardware_interface::CYCLE_TIME, &cycle_time_state_));
-  state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      state_prefix, hardware_interface::DRIVES_POWERED, &drives_powered_));
-  state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      state_prefix, hardware_interface::EMERGENCY_STOP, &emergency_stop_));
-  state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      state_prefix, hardware_interface::GUARD_STOP, &guard_stop_));
-  state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      state_prefix, hardware_interface::IN_MOTION, &in_motion_));
-  state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      state_prefix, hardware_interface::MOTION_POSSIBLE, &motion_possible_));
-  state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      state_prefix, hardware_interface::OPERATION_MODE, &operation_mode_));
-  state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      state_prefix, hardware_interface::ROBOT_STOPPED, &robot_stopped_));
-  state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      state_prefix, hardware_interface::BRAKE_TEST_DUE, &brake_test_due_));
-  state_interfaces.emplace_back(
-    std::make_shared<hardware_interface::StateInterface>(
-      state_prefix, hardware_interface::BRAKE_TEST_WARNING, &brake_test_warning_));
+    make_interface(state_prefix, hardware_interface::BRAKE_TEST_WARNING));
   if (driver_version_ == "mxa_rsi")
   {
     state_interfaces.emplace_back(
-      std::make_shared<hardware_interface::StateInterface>(
-        state_prefix, hardware_interface::BRAKE_TEST_STATE, &brake_test_state_));
+      make_interface(state_prefix, hardware_interface::BRAKE_TEST_STATE));
     state_interfaces.emplace_back(
-      std::make_shared<hardware_interface::StateInterface>(
-        state_prefix, hardware_interface::BRAKE_TEST_ERROR_CODE, &brake_test_error_code_));
+      make_interface(state_prefix, hardware_interface::BRAKE_TEST_ERROR_CODE));
   }
 
   return state_interfaces;
 }
 
-std::vector<hardware_interface::CommandInterface::SharedPtr>
-KukaMockHardwareInterface::on_export_command_interfaces()
+std::vector<hardware_interface::InterfaceDescription>
+KukaMockHardwareInterface::export_unlisted_command_interface_descriptions()
 {
-  auto command_interfaces = mock_components::GenericSystem::on_export_command_interfaces();
+  auto command_interfaces =
+    mock_components::GenericSystem::export_unlisted_command_interface_descriptions();
 
   const auto config_prefix = interface_prefix_ + hardware_interface::CONFIG_PREFIX;
 
+  command_interfaces.emplace_back(make_interface(config_prefix, hardware_interface::CONTROL_MODE));
   command_interfaces.emplace_back(
-    std::make_shared<hardware_interface::CommandInterface>(
-      config_prefix, hardware_interface::CONTROL_MODE, &control_mode_));
+    make_interface(config_prefix, hardware_interface::INTERPOLATION_COUNT));
   command_interfaces.emplace_back(
-    std::make_shared<hardware_interface::CommandInterface>(
-      config_prefix, hardware_interface::INTERPOLATION_COUNT, &interpolation_count_));
+    make_interface(config_prefix, hardware_interface::RECEIVE_MULTIPLIER, "1"));
   command_interfaces.emplace_back(
-    std::make_shared<hardware_interface::CommandInterface>(
-      config_prefix, hardware_interface::RECEIVE_MULTIPLIER, &receive_multiplier_));
+    make_interface(config_prefix, hardware_interface::SEND_PERIOD, "10"));
+  command_interfaces.emplace_back(make_interface(config_prefix, hardware_interface::DRIVE_STATE));
   command_interfaces.emplace_back(
-    std::make_shared<hardware_interface::CommandInterface>(
-      config_prefix, hardware_interface::SEND_PERIOD, &send_period_ms_));
-  command_interfaces.emplace_back(
-    std::make_shared<hardware_interface::CommandInterface>(
-      config_prefix, hardware_interface::DRIVE_STATE, &drive_state_));
-  command_interfaces.emplace_back(
-    std::make_shared<hardware_interface::CommandInterface>(
-      config_prefix, hardware_interface::CYCLE_TIME, &cycle_time_ms_));
+    make_interface(config_prefix, hardware_interface::CYCLE_TIME, "4"));
   if (driver_version_ == "mxa_rsi")
   {
-    command_interfaces.emplace_back(
-      std::make_shared<hardware_interface::CommandInterface>(
-        interface_prefix_ + hardware_interface::COMMAND_PREFIX,
-        hardware_interface::BRAKE_TEST_REQUEST, &brake_test_request_));
+    command_interfaces.emplace_back(make_interface(
+      interface_prefix_ + hardware_interface::COMMAND_PREFIX,
+      hardware_interface::BRAKE_TEST_REQUEST));
   }
 
   return command_interfaces;
@@ -279,7 +249,9 @@ return_type KukaMockHardwareInterface::write(
     }
   }
 
-  uint32_t current_count = static_cast<uint32_t>(interpolation_count_);
+  const auto interpolation_count_name = interface_prefix_ + hardware_interface::CONFIG_PREFIX +
+                                        "/" + hardware_interface::INTERPOLATION_COUNT;
+  uint32_t current_count = static_cast<uint32_t>(get_command(interpolation_count_name));
   // Skip validation while count is 0: EventBroadcaster only increments after all HW interfaces
   // report CONTROL_STARTED
   if (current_count > 0 && interpolation_count_initialized_)
@@ -315,7 +287,7 @@ return_type KukaMockHardwareInterface::write(
           }
 
           std::this_thread::sleep_for(sleep_time);
-          current_count = static_cast<uint32_t>(interpolation_count_);
+          current_count = static_cast<uint32_t>(get_command(interpolation_count_name));
         }
       }
 
