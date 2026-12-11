@@ -23,7 +23,7 @@ def generate_launch_description():
             PathJoinSubstitution([FindExecutable(name="xacro")]),
             " ",
             PathJoinSubstitution(
-                [FindPackageShare("kuka_fortec_support"), "urdf", "kr640_r2800_2_.urdf.xacro"]
+                [FindPackageShare("kuka_fortec_support"), "urdf", "kr640_r2800_2.urdf.xacro"]
             ),
             " ",
             "mode:=mock",

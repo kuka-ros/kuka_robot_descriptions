@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="kr640_r2800_2_">
-  <xacro:macro name="kuka_kr640_r2800_2__robot" params="prefix package_name">
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="kr640_r2800_2">
+  <xacro:macro name="kuka_kr640_r2800_2_robot" params="prefix package_name">
     <link name="${prefix}base"/>
     <link name="${prefix}base_link">
       <collision>
         <geometry>
-          <mesh filename="package://${package_name}/meshes/kr640_r2800_2_/collision/base_link.stl"/>
+          <mesh filename="package://${package_name}/meshes/kr640_r2800_2/collision/base_link.stl"/>
         </geometry>
         <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
       </collision>
@@ -16,7 +16,7 @@
       </inertial>
       <visual>
         <geometry>
-          <mesh filename="package://${package_name}/meshes/kr640_r2800_2_/visual/base_link.dae"/>
+          <mesh filename="package://${package_name}/meshes/kr640_r2800_2/visual/base_link.dae"/>
         </geometry>
         <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
       </visual>
@@ -25,7 +25,7 @@
     <link name="${prefix}link_1">
       <collision>
         <geometry>
-          <mesh filename="package://${package_name}/meshes/kr640_r2800_2_/collision/link_1.stl"/>
+          <mesh filename="package://${package_name}/meshes/kr640_r2800_2/collision/link_1.stl"/>
         </geometry>
         <origin rpy="-3.141592653589793 0.0 -0.0" xyz="0.0 -5.634599922876973e-17 0.4601"/>
       </collision>
@@ -36,7 +36,7 @@
       </inertial>
       <visual>
         <geometry>
-          <mesh filename="package://${package_name}/meshes/kr640_r2800_2_/visual/link_1.dae"/>
+          <mesh filename="package://${package_name}/meshes/kr640_r2800_2/visual/link_1.dae"/>
         </geometry>
         <origin rpy="-3.141592653589793 0.0 -0.0" xyz="0.0 -5.634599922876973e-17 0.4601"/>
       </visual>
@@ -44,7 +44,7 @@
     <link name="${prefix}link_2">
       <collision>
         <geometry>
-          <mesh filename="package://${package_name}/meshes/kr640_r2800_2_/collision/link_2.stl"/>
+          <mesh filename="package://${package_name}/meshes/kr640_r2800_2/collision/link_2.stl"/>
         </geometry>
         <origin rpy="1.5707963267948968 -0.0 1.5707963267948966" xyz="-0.86 -0.49999999999999994 1.0900581159210591e-16"/>
       </collision>
@@ -55,7 +55,7 @@
       </inertial>
       <visual>
         <geometry>
-          <mesh filename="package://${package_name}/meshes/kr640_r2800_2_/visual/link_2.dae"/>
+          <mesh filename="package://${package_name}/meshes/kr640_r2800_2/visual/link_2.dae"/>
         </geometry>
         <origin rpy="1.5707963267948968 -0.0 1.5707963267948966" xyz="-0.86 -0.49999999999999994 1.0900581159210591e-16"/>
       </visual>
@@ -63,7 +63,7 @@
     <link name="${prefix}link_3">
       <collision>
         <geometry>
-          <mesh filename="package://${package_name}/meshes/kr640_r2800_2_/collision/link_3.stl"/>
+          <mesh filename="package://${package_name}/meshes/kr640_r2800_2/collision/link_3.stl"/>
         </geometry>
         <origin rpy="1.5707963267948968 -0.0 -0.0" xyz="-0.5000000000000001 2.11 1.0900581159210584e-16"/>
       </collision>
@@ -74,7 +74,7 @@
       </inertial>
       <visual>
         <geometry>
-          <mesh filename="package://${package_name}/meshes/kr640_r2800_2_/visual/link_3.dae"/>
+          <mesh filename="package://${package_name}/meshes/kr640_r2800_2/visual/link_3.dae"/>
         </geometry>
         <origin rpy="1.5707963267948968 -0.0 -0.0" xyz="-0.5000000000000001 2.11 1.0900581159210584e-16"/>
       </visual>
@@ -82,7 +82,7 @@
     <link name="${prefix}link_4">
       <collision>
         <geometry>
-          <mesh filename="package://${package_name}/meshes/kr640_r2800_2_/collision/link_4.stl"/>
+          <mesh filename="package://${package_name}/meshes/kr640_r2800_2/collision/link_4.stl"/>
         </geometry>
         <origin rpy="1.8369701987210297e-16 1.5707963267948966 0.0" xyz="-2.29 3.479833879777203e-17 1.2118999999999998"/>
       </collision>
@@ -93,7 +93,7 @@
       </inertial>
       <visual>
         <geometry>
-          <mesh filename="package://${package_name}/meshes/kr640_r2800_2_/visual/link_4.dae"/>
+          <mesh filename="package://${package_name}/meshes/kr640_r2800_2/visual/link_4.dae"/>
         </geometry>
         <origin rpy="1.8369701987210297e-16 1.5707963267948966 0.0" xyz="-2.29 3.479833879777203e-17 1.2118999999999998"/>
       </visual>
@@ -101,7 +101,7 @@
     <link name="${prefix}link_5">
       <collision>
         <geometry>
-          <mesh filename="package://${package_name}/meshes/kr640_r2800_2_/collision/link_5.stl"/>
+          <mesh filename="package://${package_name}/meshes/kr640_r2800_2/collision/link_5.stl"/>
         </geometry>
         <origin rpy="1.5707963267948968 -3.749399456654644e-33 -6.123233995736766e-17" xyz="-1.5344999999999998 2.29 -0.1251"/>
       </collision>
@@ -112,7 +112,7 @@
       </inertial>
       <visual>
         <geometry>
-          <mesh filename="package://${package_name}/meshes/kr640_r2800_2_/visual/link_5.dae"/>
+          <mesh filename="package://${package_name}/meshes/kr640_r2800_2/visual/link_5.dae"/>
         </geometry>
         <origin rpy="1.5707963267948968 -3.749399456654644e-33 -6.123233995736766e-17" xyz="-1.5344999999999998 2.29 -0.1251"/>
       </visual>
@@ -120,7 +120,7 @@
     <link name="${prefix}link_6">
       <collision>
         <geometry>
-          <mesh filename="package://${package_name}/meshes/kr640_r2800_2_/collision/link_6.stl"/>
+          <mesh filename="package://${package_name}/meshes/kr640_r2800_2/collision/link_6.stl"/>
         </geometry>
         <origin rpy="1.2246467991473532e-16 1.5707963267948966 0.0" xyz="-2.29 -1.0542371970459997e-16 1.7495999999999998"/>
       </collision>
@@ -131,7 +131,7 @@
       </inertial>
       <visual>
         <geometry>
-          <mesh filename="package://${package_name}/meshes/kr640_r2800_2_/visual/link_6.dae"/>
+          <mesh filename="package://${package_name}/meshes/kr640_r2800_2/visual/link_6.dae"/>
         </geometry>
         <origin rpy="1.2246467991473532e-16 1.5707963267948966 0.0" xyz="-2.29 -1.0542371970459997e-16 1.7495999999999998"/>
       </visual>
