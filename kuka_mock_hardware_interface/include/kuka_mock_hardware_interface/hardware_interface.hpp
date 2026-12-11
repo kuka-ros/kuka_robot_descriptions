@@ -65,6 +65,7 @@ protected:
   // Command interfaces
   double control_mode_ = 0;  // default to undefined
   double interpolation_count_ = 0;
+  double interpolation_start_count_ = 0;
   uint32_t last_interpolation_count_command_ = 0;
   bool interpolation_count_initialized_ = false;
   double receive_multiplier_ = 1;
