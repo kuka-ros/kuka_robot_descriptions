@@ -42,6 +42,11 @@ All support packages consist of 4 folders:
 Each robot has two specific xacro files: a macro (`{robot_name}_macro.xacro`) and another file instantiating this macro (`{robot_name}.urdf.xacro`). Additionally there is a xacro providing `ros2_control` integration, including the name and type of the hardware interface, hardware parameters and the supported state and command interfaces.
 Additionally a transmission xacro is provided for gazebo support, but the `mechanicalReduction` parameters contained within are not valid, only placeholders.
 
+For RSI hardware (`rsi_only`, `mxa_rsi`, and `eki_rsi`), the optional `read_timeout_ms`
+xacro argument sets the cyclic receive timeout in milliseconds. It is also available
+as an optional parameter on the family `ros2_control` macros. Leave it empty to omit
+the hardware parameter and retain the driver's default.
+
 The macro files contain the links and joints of the main serial chain, including transformations, rotation axes, inertial properties, joint position, velocity and effort limits and the location of the mesh files.
 
 The macro file follows the ROS-Industrial conventions:
