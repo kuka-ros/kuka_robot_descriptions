@@ -230,6 +230,7 @@ The following table shows what data is verified for each robot in the support pa
 |kr16_r1100_3| agilus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |kr8_r1440_2_arc_hw| cybertech | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |kr8_r2100_2_arc_hw| cybertech | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+|kr10_r1440_2| cybertech | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |kr12_r1450_3_hw| cybertech | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |kr16_r1610_2| cybertech | ✓ | ✓ | ✓ | ✓ | | ✓ |
 |kr16_r2010_2| cybertech | ✓ | ✓ | ✓ | ✓ | | ✓ |
@@ -243,7 +244,7 @@ The following table shows what data is verified for each robot in the support pa
 |kr50_r2100| iontec | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |kr70_r2100| iontec | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |kr120_r2700_2| quantec | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-|kr150_r3100| quantec | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+|kr150_r3100_2| quantec | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |kr210_r2700_2| quantec | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |kr210_r2700_extra| quantec | ✓ | ✓ | ✓ | ✓ | | ✓ |
 |kr210_r3100_2| quantec | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -258,6 +259,7 @@ The following table shows what data is verified for each robot in the support pa
 |kr500_r2800_2| fortec | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |kr560_r3100_2| fortec | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |kr600_r2830| fortec | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+|kr640_r2800_2| fortec | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 |kr800_r2800_2| fortec | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ## Supported features
@@ -284,6 +286,7 @@ The following table shows the supported customizable features for each robot in 
 |kr16_r1100_3| agilus | ✓ | ✓ | ✓ |
 |kr8_r1440_2_arc_hw| cybertech | ✓ | ✓ | ✓ |
 |kr8_r2100_2_arc_hw| cybertech | ✓ | ✓ | ✓ |
+|kr10_r1440_2| cybertech | ✓ | ✓ | ✓ |
 |kr12_r1450_3_hw| cybertech | ✓ | ✓ | ✓ |
 |kr16_r1610_2| cybertech | ✓ | ✓ | |
 |kr16_r2010_2| cybertech | ✓ | ✓ | |
@@ -311,6 +314,7 @@ The following table shows the supported customizable features for each robot in 
 |kr500_r2800_2| fortec | ✓ | ✓ | ✓ |
 |kr560_r3100_2| fortec | ✓ | ✓ | ✓ |
 |kr600_r2830| fortec | ✓ | ✓ | ✓ |
+|kr640_r2800_2| fortec | ✓ | ✓ | ✓ |
 |kr800_r2800_2| fortec | ✓ | ✓ | ✓ |
 
 ## Custom mock hardware
