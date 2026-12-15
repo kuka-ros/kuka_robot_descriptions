@@ -9,7 +9,6 @@ request_adapters:
 # To optionally use Ruckig for jerk-limited smoothing, add this line to the response adapters below
 # default_planning_response_adapters/AddRuckigTrajectorySmoothing
 response_adapters:
-  - default_planning_response_adapters/AddTimeOptimalParameterization
   - default_planning_response_adapters/ValidateSolution
   - default_planning_response_adapters/DisplayMotionPath
 
