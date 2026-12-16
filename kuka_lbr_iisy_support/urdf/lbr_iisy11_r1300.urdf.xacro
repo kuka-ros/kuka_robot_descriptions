@@ -11,6 +11,8 @@
   <xacro:arg name="client_ip" default="0.0.0.0"/>
   <xacro:arg name="client_port" default="59152"/>
   <xacro:arg name="mxa_client_port" default="1336"/>
+  <xacro:arg name="mxa_client_send_port" default="1335"/>
+  <xacro:arg name="mxa_axis_group_id" default="1"/>
   <xacro:arg name="controller_ip" default="0.0.0.0"/>
   <xacro:arg name="verify_robot_model" default="true"/>
   <xacro:arg name="qos_config_file" default=""/>
@@ -22,7 +24,11 @@
   <xacro:arg name="pitch" default="0"/>
   <xacro:arg name="yaw" default="0"/>
   <xacro:arg name="rsi_xml_config_file" default=""/>
+<<<<<<< HEAD
   <xacro:kuka_lbr_iisy_ros2_control name="$(arg prefix)lbr_iisy11_r1300" driver_version="$(arg driver_version)" client_ip="$(arg client_ip)" client_port="$(arg client_port)" mxa_client_port="$(arg mxa_client_port)" controller_ip="$(arg controller_ip)" prefix="$(arg prefix)" mode="$(arg mode)" gpio_config="$(arg gpio_config)" roundtrip_time="$(arg roundtrip_time)" verify_robot_model="$(arg verify_robot_model)" qos_config_file="$(arg qos_config_file)" rsi_xml_config_file="$(arg rsi_xml_config_file)">
+=======
+  <xacro:kuka_lbr_iisy_ros2_control name="$(arg prefix)lbr_iisy11_r1300" driver_version="$(arg driver_version)" client_ip="$(arg client_ip)" client_port="$(arg client_port)" mxa_client_port="$(arg mxa_client_port)" mxa_client_send_port="$(arg mxa_client_send_port)" mxa_axis_group_id="$(arg mxa_axis_group_id)" controller_ip="$(arg controller_ip)" prefix="$(arg prefix)" mode="$(arg mode)" gpio_config="$(arg gpio_config)" roundtrip_time="$(arg roundtrip_time)" verify_robot_model="$(arg verify_robot_model)" qos_config_file="$(arg qos_config_file)" rsi_xml_config_file="$(arg rsi_xml_config_file)" is_async="$(arg is_async)" async_thread_priority="$(arg async_thread_priority)" async_affinity="$(arg async_affinity)">
+>>>>>>> d3178bb (Enable mxA multi-robot control (#91))
     <ext_axes_ros2_control_joints/>
   </xacro:kuka_lbr_iisy_ros2_control>
   <!-- world link -->

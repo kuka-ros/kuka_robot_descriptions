@@ -42,6 +42,10 @@ All support packages consist of 4 folders:
 Each robot has two specific xacro files: a macro (`{robot_name}_macro.xacro`) and another file instantiating this macro (`{robot_name}.urdf.xacro`). Additionally there is a xacro providing `ros2_control` integration, including the name and type of the hardware interface, hardware parameters and the supported state and command interfaces.
 Additionally a transmission xacro is provided for gazebo support, but the `mechanicalReduction` parameters contained within are not valid, only placeholders.
 
+When calling a KSS `ros2_control` macro directly, pass both `mxa_axis_group_id` and
+`mxa_client_send_port`, even for non-mxA drivers. The top-level robot xacros default
+these to 1 and 1335; the dual-arm template defaults the axis groups to 1 and 2.
+
 The macro files contain the links and joints of the main serial chain, including transformations, rotation axes, inertial properties, joint position, velocity and effort limits and the location of the mesh files.
 
 The macro file follows the ROS-Industrial conventions:
