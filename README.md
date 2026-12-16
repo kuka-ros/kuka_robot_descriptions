@@ -44,7 +44,7 @@ Additionally a transmission xacro is provided for gazebo support, but the `mecha
 
 When calling a KSS `ros2_control` macro directly, pass both `mxa_axis_group_id` and
 `mxa_client_send_port`, even for non-mxA drivers. The top-level robot xacros default
-these to 1 and 1335; the dual-arm template defaults the axis groups to 1 and 2.
+these to 1 and 1335.
 
 The macro files contain the links and joints of the main serial chain, including transformations, rotation axes, inertial properties, joint position, velocity and effort limits and the location of the mesh files.
 
