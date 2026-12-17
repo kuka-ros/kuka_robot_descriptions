@@ -2,6 +2,10 @@
 Changelog for package kuka_gazebo
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* No package-specific changes since migration to kuka-ros.
+
 2.0.2 (2026-07-20)
 ------------------
 * Fix kuka_gazebo binary package build

@@ -2,6 +2,9 @@
 Changelog for package kuka_lbr_iiwa_support
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+
 2.0.2 (2026-07-20)
 ------------------
 

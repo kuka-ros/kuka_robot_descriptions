@@ -2,6 +2,10 @@
 Changelog for package kuka_resources
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Support mxAutomation multi-robot control in robot templates.
+
 2.0.2 (2026-07-20)
 ------------------
 
