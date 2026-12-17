@@ -2,6 +2,11 @@
 Changelog for package kuka_kr_moveit_config
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.1.0 (2026-12-17)
+------------------
+* Add configurations for the KR 10 R1440-2 and KR 640 R2800-2.
+* Remove time-optimal parameterization from the Pilz planner configuration.
+
 2.0.2 (2026-07-20)
 ------------------
 

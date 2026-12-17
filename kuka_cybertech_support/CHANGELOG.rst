@@ -2,6 +2,13 @@
 Changelog for package kuka_cybertech_support
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.1.0 (2026-12-17)
+------------------
+* Add the KR 10 R1440-2 robot model.
+* Enable mxAutomation multi-robot control.
+* Migrate EKI support to the kroshu community.
+* Pass the driver version to the mock hardware interface.
+
 2.0.2 (2026-07-20)
 ------------------
 

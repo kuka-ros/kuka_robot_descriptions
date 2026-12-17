@@ -2,6 +2,10 @@
 Changelog for package kuka_lbr_iiwa_moveit_config
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.1.0 (2026-12-17)
+------------------
+* Remove time-optimal parameterization from the Pilz planner configuration.
+
 2.0.2 (2026-07-20)
 ------------------
 

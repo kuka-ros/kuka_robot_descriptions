@@ -2,6 +2,10 @@
 Changelog for package kuka_kl_support
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+2.1.0 (2026-12-17)
+------------------
+* No package-specific changes since migration to kuka-ros.
+
 2.0.2 (2026-07-20)
 ------------------
 
