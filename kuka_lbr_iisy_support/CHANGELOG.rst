@@ -2,8 +2,8 @@
 Changelog for package kuka_lbr_iisy_support
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+2.1.0 (2026-12-17)
+------------------
 * Add mxAutomation RSI impedance control descriptions.
 * Enable mxAutomation multi-robot control.
 * Pass the driver version to the mock hardware interface.
