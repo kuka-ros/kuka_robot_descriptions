@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="kr90_r2300">
+  <xacro:macro name="kuka_kr90_r2300_robot" params="prefix package_name">
+    <link name="${prefix}base"/>
+    <link name="${prefix}base_link">
+      <collision>
+        <geometry>
+          <mesh filename="package://${package_name}/meshes/kr90_r2300/collision/base_link.stl"/>
+        </geometry>
+        <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+      </collision>
+      <inertial>
+        <inertia ixx="5.061571405779288" ixy="0.0" ixz="0.0" iyy="3.0832736883131937" iyz="0.0" izz="5.653457113115815"/>
+        <mass value="141.04500000000002"/>
+        <origin rpy="-0.1513967416444223 0.016317802931619795 1.5452456369420506" xyz="-0.054252160657946046 0.0011825303980999016 0.18804981566166823"/>
+      </inertial>
+      <visual>
+        <geometry>
+          <mesh filename="package://${package_name}/meshes/kr90_r2300/visual/base_link.dae"/>
+        </geometry>
+        <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+      </visual>
+    </link>
+    <link name="${prefix}flange"/>
+    <link name="${prefix}link_1">
+      <collision>
+        <geometry>
+          <mesh filename="package://${package_name}/meshes/kr90_r2300/collision/link_1.stl"/>
+        </geometry>
+        <origin rpy="-3.141592653589793 0.0 -0.0" xyz="0.0 -2.997323040913147e-17 0.24475"/>
+      </collision>
+      <inertial>
+        <inertia ixx="14.724886209352775" ixy="0.0" ixz="0.0" iyy="4.738132203076885" iyz="0.0" izz="15.329514290939489"/>
+        <mass value="229.82000000000002"/>
+        <origin rpy="0.9816341355842225 -1.0938813740741469 0.6536218953827906" xyz="0.14551057349229832 -0.014344326864502651 -0.22379164128448348"/>
+      </inertial>
+      <visual>
+        <geometry>
+          <mesh filename="package://${package_name}/meshes/kr90_r2300/visual/link_1.dae"/>
+        </geometry>
+        <origin rpy="-3.141592653589793 0.0 -0.0" xyz="0.0 -2.997323040913147e-17 0.24475"/>
+      </visual>
+    </link>
+    <link name="${prefix}link_2">
+      <collision>
+        <geometry>
+          <mesh filename="package://${package_name}/meshes/kr90_r2300/collision/link_2.stl"/>
+        </geometry>
+        <origin rpy="1.5707963267948968 -0.0 1.5707963267948966" xyz="-0.575 -0.32999999999999996 0.08200000000000007"/>
+      </collision>
+      <inertial>
+        <inertia ixx="3.2651181595215655" ixy="0.0" ixz="0.0" iyy="30.326260856444033" iyz="0.0" izz="30.682531350420795"/>
+        <mass value="163.76"/>
+        <origin rpy="-0.03712351569577837 0.13627583110126823 0.0010680599467585805" xyz="0.3769369809477284 0.001254274548119199 -0.08405861382510994"/>
+      </inertial>
+      <visual>
+        <geometry>
+          <mesh filename="package://${package_name}/meshes/kr90_r2300/visual/link_2.dae"/>
+        </geometry>
+        <origin rpy="1.5707963267948968 -0.0 1.5707963267948966" xyz="-0.575 -0.32999999999999996 0.08200000000000007"/>
+      </visual>
+    </link>
+    <link name="${prefix}link_3">
+      <collision>
+        <geometry>
+          <mesh filename="package://${package_name}/meshes/kr90_r2300/collision/link_3.stl"/>
+        </geometry>
+        <origin rpy="1.5707963267948968 -0.0 -0.0" xyz="-0.33000000000000007 1.555 0.16075000000000006"/>
+      </collision>
+      <inertial>
+        <inertia ixx="3.5792375185525933" ixy="0.0" ixz="0.0" iyy="1.8484610175734677" iyz="0.0" izz="4.215172943803939"/>
+        <mass value="113.57960121467616"/>
+        <origin rpy="1.1646801177101318 -1.0571522652680936 2.9712044253959196" xyz="0.08887353938870247 -0.08363086629263651 0.11688734062988923"/>
+      </inertial>
+      <visual>
+        <geometry>
+          <mesh filename="package://${package_name}/meshes/kr90_r2300/visual/link_3.dae"/>
+        </geometry>
+        <origin rpy="1.5707963267948968 -0.0 -0.0" xyz="-0.33000000000000007 1.555 0.16075000000000006"/>
+      </visual>
+    </link>
+    <link name="${prefix}link_4">
+      <collision>
+        <geometry>
+          <mesh filename="package://${package_name}/meshes/kr90_r2300/collision/link_4.stl"/>
+        </geometry>
+        <origin rpy="1.8369701987210297e-16 1.5707963267948966 0.0" xyz="-1.7249999999999999 2.0138865212594973e-17 0.7524"/>
+      </collision>
+      <inertial>
+        <inertia ixx="0.37643045780105816" ixy="0.0" ixz="0.0" iyy="3.0670670778126623" iyz="0.0" izz="3.111736278854312"/>
+        <mass value="58.935399999999994"/>
+        <origin rpy="1.4983151933500582 -1.4444122279013034 -1.5451378863993324" xyz="-0.0011693411784767728 0.025232747778754366 -0.2615013101667249"/>
+      </inertial>
+      <visual>
+        <geometry>
+          <mesh filename="package://${package_name}/meshes/kr90_r2300/visual/link_4.dae"/>
+        </geometry>
+        <origin rpy="1.8369701987210297e-16 1.5707963267948966 0.0" xyz="-1.7249999999999999 2.0138865212594973e-17 0.7524"/>
+      </visual>
+    </link>
+    <link name="${prefix}link_5">
+      <collision>
+        <geometry>
+          <mesh filename="package://${package_name}/meshes/kr90_r2300/collision/link_5.stl"/>
+        </geometry>
+        <origin rpy="1.5707963267948968 -3.749399456654644e-33 -6.123233995736766e-17" xyz="-1.31 1.7249999999999999 0.02300000000000001"/>
+      </collision>
+      <inertial>
+        <inertia ixx="0.26860876772116976" ixy="0.0" ixz="0.0" iyy="0.19816503679992045" iyz="0.0" izz="0.33294502637413975"/>
+        <mass value="32.217999999999996"/>
+        <origin rpy="-1.5052015883817156 -1.4440257738730666 -0.06665097437425906" xyz="0.051320784479480554 0.0002609525285244274 0.004161603567881997"/>
+      </inertial>
+      <visual>
+        <geometry>
+          <mesh filename="package://${package_name}/meshes/kr90_r2300/visual/link_5.dae"/>
+        </geometry>
+        <origin rpy="1.5707963267948968 -3.749399456654644e-33 -6.123233995736766e-17" xyz="-1.31 1.7249999999999999 0.02300000000000001"/>
+      </visual>
+    </link>
+    <link name="${prefix}link_6">
+      <collision>
+        <geometry>
+          <mesh filename="package://${package_name}/meshes/kr90_r2300/collision/link_6.stl"/>
+        </geometry>
+        <origin rpy="1.2246467991473532e-16 1.5707963267948966 0.0" xyz="-1.725 -1.0604978505859413e-16 1.5414999999999999"/>
+      </collision>
+      <inertial>
+        <inertia ixx="0.018717988697285384" ixy="0.0" ixz="0.0" iyy="0.023456408315343718" iyz="0.0" izz="0.02347439813053068"/>
+        <mass value="7.741"/>
+        <origin rpy="0.0 -1.5707963267948966 1.5763283464782927" xyz="3.048701718124273e-05 0.0 0.04711379666709727"/>
+      </inertial>
+      <visual>
+        <geometry>
+          <mesh filename="package://${package_name}/meshes/kr90_r2300/visual/link_6.dae"/>
+        </geometry>
+        <origin rpy="1.2246467991473532e-16 1.5707963267948966 0.0" xyz="-1.725 -1.0604978505859413e-16 1.5414999999999999"/>
+      </visual>
+    </link>
+    <link name="${prefix}tool0"/>
+    <joint name="${prefix}base_link-base" type="fixed">
+      <child link="${prefix}base"/>
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
+      <parent link="${prefix}base_link"/>
+    </joint>
+    <joint name="${prefix}joint_1" type="revolute">
+      <axis xyz="0.0 0.0 1.0"/>
+      <child link="${prefix}link_1"/>
+      <limit effort="6272.000000000012" lower="-3.2288591161895095" upper="3.2288591161895095" velocity="2.443460952792061"/>
+      <origin rpy="3.141592653589793 0.0 0.0" xyz="0.0 0.0 0.24475"/>
+      <parent link="${prefix}base_link"/>
+    </joint>
+    <joint name="${prefix}joint_2" type="revolute">
+      <axis xyz="0.0 0.0 1.0"/>
+      <child link="${prefix}link_2"/>
+      <limit effort="13749.469502944023" lower="-2.443460952792061" upper="1.0471975511965976" velocity="1.7453292519943295"/>
+      <origin rpy="1.5707963267948966 0.0 0.0" xyz="0.33 0.082 -0.33025"/>
+      <parent link="${prefix}link_1"/>
+    </joint>
+    <joint name="${prefix}joint_3" type="revolute">
+      <axis xyz="0.0 0.0 1.0"/>
+      <child link="${prefix}link_3"/>
+      <limit effort="8819.301383864056" lower="-1.6580627893946132" upper="2.9845130209103035" velocity="2.0943951023931953"/>
+      <origin rpy="0.0 0.0 0.0" xyz="0.98 0.0 -0.07875"/>
+      <parent link="${prefix}link_2"/>
+    </joint>
+    <joint name="${prefix}joint_4" type="revolute">
+      <axis xyz="0.0 0.0 1.0"/>
+      <child link="${prefix}link_4"/>
+      <limit effort="1950.7870340509883" lower="-3.141592653589793" upper="3.141592653589793" velocity="3.6651914291880923"/>
+      <origin rpy="1.5707963267948966 0.0 -1.5707963267948966" xyz="0.4224 -0.17 0.16075"/>
+      <parent link="${prefix}link_3"/>
+    </joint>
+    <joint name="${prefix}joint_5" type="revolute">
+      <axis xyz="0.0 0.0 1.0"/>
+      <child link="${prefix}link_5"/>
+      <limit effort="1950.7942248775503" lower="-2.181661564992912" upper="2.181661564992912" velocity="3.490658503988659"/>
+      <origin rpy="0.0 1.5707963267948966 1.5707963267948966" xyz="0.0 -0.023000000000000007 -0.5576"/>
+      <parent link="${prefix}link_4"/>
+    </joint>
+    <joint name="${prefix}joint_6" type="revolute">
+      <axis xyz="0.0 0.0 1.0"/>
+      <child link="${prefix}link_6"/>
+      <limit effort="1149.999991744305" lower="-6.1086523819801535" upper="6.1086523819801535" velocity="5.235987755982989"/>
+      <origin rpy="1.5707963267948966 0.0 -1.5707963267948966" xyz="0.2315 0.0 0.023000000000000007"/>
+      <parent link="${prefix}link_5"/>
+    </joint>
+    <joint name="${prefix}link_6-flange" type="fixed">
+      <child link="${prefix}flange"/>
+      <origin rpy="0.0 1.5707963267948966 0.0" xyz="0.0 0.0 0.0015"/>
+      <parent link="${prefix}link_6"/>
+    </joint>
+    <joint name="${prefix}link_6-tool0" type="fixed">
+      <child link="${prefix}tool0"/>
+      <origin rpy="3.141592653589793 0.0 3.141592653589793" xyz="0.0 0.0 0.0015"/>
+      <parent link="${prefix}link_6"/>
+    </joint>
+  </xacro:macro>
+</robot>

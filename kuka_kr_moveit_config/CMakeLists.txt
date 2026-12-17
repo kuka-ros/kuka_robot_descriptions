@@ -50,6 +50,7 @@ set(supported_robots
   kr35_r1840_3
   kr640_r2800_2
   kr10_r1440_2
+  kr90_r2300
 )
 
 foreach(model IN LISTS supported_robots)
