@@ -15,7 +15,6 @@
 #include "kuka_mock_hardware_interface/hardware_interface.hpp"
 #include "kuka_mock_hardware_interface/hardware_interface_types.hpp"
 
-#include <limits>
 #include <thread>
 
 #include "rcutils/logging_macros.h"
@@ -96,7 +95,6 @@ CallbackReturn KukaMockHardwareInterface::on_configure(const rclcpp_lifecycle::S
     return ret;
   }
   init_clock_ = true;
-  interpolation_count_initialized_ = false;
   return CallbackReturn::SUCCESS;
 }
 
@@ -107,6 +105,7 @@ CallbackReturn KukaMockHardwareInterface::on_activate(const rclcpp_lifecycle::St
   {
     return ret;
   }
+  interpolation_count_tracker_.reset();
   set_state(
     interface_prefix_ + hardware_interface::STATE_PREFIX + "/" + hardware_interface::SERVER_STATE,
     static_cast<double>(HardwareEvent::CONTROL_STARTED));
@@ -190,6 +189,8 @@ KukaMockHardwareInterface::export_unlisted_command_interface_descriptions()
     make_interface(config_prefix, hardware_interface::SEND_PERIOD, "10"));
   command_interfaces.emplace_back(make_interface(config_prefix, hardware_interface::DRIVE_STATE));
   command_interfaces.emplace_back(
+    make_interface(config_prefix, hardware_interface::INTERPOLATION_START_COUNT, "0"));
+  command_interfaces.emplace_back(
     make_interface(config_prefix, hardware_interface::CYCLE_TIME, "4"));
   if (driver_version_ == "mxa_rsi")
   {
@@ -231,6 +232,22 @@ return_type KukaMockHardwareInterface::read(
 return_type KukaMockHardwareInterface::write(
   const rclcpp::Time & time, const rclcpp::Duration & period)
 {
+  if (is_async_hardware_)
+  {
+    const auto config = interface_prefix_ + hardware_interface::CONFIG_PREFIX + "/";
+    const auto count_name = config + hardware_interface::INTERPOLATION_COUNT;
+    const auto start =
+      static_cast<uint32_t>(get_command(config + hardware_interface::INTERPOLATION_START_COUNT));
+    const auto update = interpolation_count_tracker_.wait_for_update(
+      start, [this, &count_name]() { return static_cast<uint32_t>(get_command(count_name)); });
+    if (!update.completed)
+    {
+      RCUTILS_LOG_WARN_NAMED(
+        "mock_generic_system", "Interpolation update incomplete before write: start=%u, end=%u",
+        start, update.end);
+    }
+  }
+
   auto ret = mock_components::GenericSystem::write(time, period);
   if (ret != return_type::OK)
   {
@@ -247,62 +264,6 @@ return_type KukaMockHardwareInterface::write(
     {
       RCUTILS_LOG_WARN_NAMED("mock_generic_system", "Cycle exceeded allowed round-trip time");
     }
-  }
-
-  const auto interpolation_count_name = interface_prefix_ + hardware_interface::CONFIG_PREFIX +
-                                        "/" + hardware_interface::INTERPOLATION_COUNT;
-  uint32_t current_count = static_cast<uint32_t>(get_command(interpolation_count_name));
-  // Skip validation while count is 0: EventBroadcaster only increments after all HW interfaces
-  // report CONTROL_STARTED
-  if (current_count > 0 && interpolation_count_initialized_)
-  {
-    const uint32_t expected_count =
-      (last_interpolation_count_command_ == std::numeric_limits<uint32_t>::max())
-        ? 0
-        : last_interpolation_count_command_ + 1;
-
-    if (current_count != expected_count)
-    {
-      if (is_async_hardware_)
-      {
-        const auto retry_deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(1);
-        const auto retry_step = std::chrono::duration_cast<std::chrono::steady_clock::duration>(
-          std::chrono::microseconds(200));
-
-        // Async components may lag one cycle behind controller updates; retry up to 1 ms if only
-        // one cycle behind
-        while (current_count == expected_count - 1)
-        {
-          const auto now = std::chrono::steady_clock::now();
-          if (now >= retry_deadline)
-          {
-            break;
-          }
-
-          auto sleep_time = retry_step;
-          const auto remaining = retry_deadline - now;
-          if (remaining < sleep_time)
-          {
-            sleep_time = remaining;
-          }
-
-          std::this_thread::sleep_for(sleep_time);
-          current_count = static_cast<uint32_t>(get_command(interpolation_count_name));
-        }
-      }
-
-      if (current_count != expected_count)
-      {
-        RCUTILS_LOG_WARN_NAMED(
-          "mock_generic_system", "interpolation_count mismatch before write: expected %u, got %u",
-          expected_count, current_count);
-      }
-    }
-  }
-  if (current_count > 0)
-  {
-    interpolation_count_initialized_ = true;
-    last_interpolation_count_command_ = current_count;
   }
 
   return return_type::OK;
