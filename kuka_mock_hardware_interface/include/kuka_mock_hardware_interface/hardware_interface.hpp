@@ -20,6 +20,7 @@
 #include <string>
 #include <vector>
 
+#include "kuka_drivers_core/interpolation_count_tracker.hpp"
 #include "mock_components/generic_system.hpp"
 
 using hardware_interface::return_type;
@@ -48,8 +49,7 @@ public:
   return_type write(const rclcpp::Time & time, const rclcpp::Duration & period) override;
 
 protected:
-  uint32_t last_interpolation_count_command_ = 0;
-  bool interpolation_count_initialized_ = false;
+  kuka_drivers_core::InterpolationCountTracker interpolation_count_tracker_;
 
   // KUKA-specific parameters
   std::chrono::nanoseconds cycle_time_nano_;

@@ -19,6 +19,7 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(hardware_interface REQUIRED)
+find_package(kuka_drivers_core REQUIRED)
 find_package(pluginlib REQUIRED)
 
 include_directories(include)
@@ -31,7 +32,7 @@ add_library(${PROJECT_NAME} SHARED
 # which is appropriate when building the dll but not consuming it.
 target_compile_definitions(${PROJECT_NAME} PRIVATE "KUKA_MOCK_HARDWARE_INTERFACE_BUILDING_LIBRARY")
 
-ament_target_dependencies(${PROJECT_NAME} rclcpp hardware_interface)
+ament_target_dependencies(${PROJECT_NAME} rclcpp hardware_interface kuka_drivers_core)
 
 pluginlib_export_plugin_description_file(hardware_interface hardware_interface.xml)
 
